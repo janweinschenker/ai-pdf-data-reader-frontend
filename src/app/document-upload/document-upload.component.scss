@@ -1,0 +1,77 @@
+/* Styles for document upload form */
+.upload {
+  max-width: 720px;
+  margin: 1.5rem auto;
+  padding: 1.25rem 1.5rem;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  color: #222;
+}
+
+.heading {
+  margin: 0 0 1rem 0;
+  font-size: 1.25rem;
+}
+
+.form {
+  display: grid;
+  gap: 1rem;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-row label {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.form-row input[type="file"] {
+  border: 1px dashed #e6e6e6;
+  padding: 0.5rem;
+  border-radius: 6px;
+}
+
+.form-row textarea {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", "Courier New", monospace;
+  padding: 0.75rem;
+  border-radius: 6px;
+  border: 1px solid #e9e9e9;
+  resize: vertical;
+}
+
+.actions {
+  display:flex;
+  justify-content: flex-end;
+}
+
+button[type="submit"] {
+  background: linear-gradient(90deg,#FF6B6B,#9B4CFF);
+  color: white;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error {
+  color: #c03535;
+  margin-top: 0.5rem;
+}
+
+.result pre {
+  background:#f7f7f9;
+  padding:0.75rem;
+  border-radius:6px;
+  overflow:auto;
+}
+

@@ -1,0 +1,34 @@
+<section class="upload">
+  <h2 class="heading">Upload document for extraction</h2>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" class="form" novalidate>
+    <div class="form-row">
+      <label for="file">File</label>
+      <input id="file" type="file" (change)="onFileChange($event)" accept="image/*,.pdf" />
+      <div class="error" *ngIf="form.get('file')?.touched && form.get('file')?.invalid">Please select a file.</div>
+    </div>
+
+    <div class="form-row">
+      <label for="schema">Expected JSON schema</label>
+      <textarea id="schema" formControlName="schema" rows="8" (blur)="onSchemaBlur()" placeholder='{"name": {"type": "string", "description": "Full name"}}'></textarea>
+      <div class="error" *ngIf="form.get('schema')?.touched && form.get('schema')?.hasError('required')">Please provide a schema.</div>
+      <div class="error" *ngIf="form.get('schema')?.touched && form.get('schema')?.hasError('minlength')">Schema is too short.</div>
+      <div class="error" *ngIf="form.get('schema')?.touched && form.get('schema')?.hasError('invalidJson')">Schema must be valid JSON.</div>
+    </div>
+
+    <div class="actions">
+      <button type="submit" [disabled]="uploading || form.invalid">{{ uploading ? 'Uploading...' : 'Upload' }}</button>
+    </div>
+  </form>
+
+  <div class="result" *ngIf="responseText">
+    <h3>Result</h3>
+    <pre *ngIf="responsePretty"><code class="json">{{ responsePretty }}</code></pre>
+    <pre *ngIf="!responsePretty"><code>{{ responseText }}</code></pre>
+  </div>
+
+  <div class="error" *ngIf="errorText">
+    <h3>Error</h3>
+    <pre><code class="json">{{ errorText }}</code></pre>
+  </div>
+</section>

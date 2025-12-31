@@ -177,6 +177,17 @@
   }
 </style>
 
+<header
+  style="padding:1rem; border-bottom:1px solid #eee; display:flex; justify-content:space-between; align-items:center"
+>
+  <div>
+    <strong>OCR Demo</strong>
+  </div>
+  <nav>
+    <a routerLink="/upload">Upload</a>
+  </nav>
+</header>
+
 <main class="main">
   <div class="content">
     <div class="left-side">
@@ -202,8 +213,8 @@
             cx="0"
             cy="0"
             r="1"
-            gradientTransform="rotate(118.122 171.182 60.81) scale(205.794)"
-            gradientUnits="userSpaceOnUse"
+            gradient-transform="rotate(118.122 171.182 60.81) scale(205.794)"
+            gradient-units="userSpaceOnUse"
           >
             <stop stop-color="#FF41F8" />
             <stop offset=".707" stop-color="#FF41F8" stop-opacity=".5" />
@@ -215,7 +226,7 @@
             x2="982"
             y1="192"
             y2="192"
-            gradientUnits="userSpaceOnUse"
+            gradient-units="userSpaceOnUse"
           >
             <stop stop-color="#F0060B" />
             <stop offset="0" stop-color="#F0070C" />
@@ -324,13 +335,11 @@
   </div>
 </main>
 
+<router-outlet />
+
 <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
 <!-- * * * * * * * * * * * The content above * * * * * * * * * * * * -->
 <!-- * * * * * * * * * * is only a placeholder * * * * * * * * * * * -->
 <!-- * * * * * * * * * * and can be replaced.  * * * * * * * * * * * -->
 <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
 <!-- * * * * * * * * * * End of Placeholder  * * * * * * * * * * * * -->
-<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
-
-
-<router-outlet />
