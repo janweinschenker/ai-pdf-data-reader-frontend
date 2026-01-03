@@ -1,6 +1,6 @@
 /* Styles for document upload form */
 .upload {
-  max-width: 720px;
+  max-width: 1440px;
   margin: 1.5rem auto;
   padding: 1.25rem 1.5rem;
   background: #fff;
@@ -75,3 +75,33 @@ button[disabled] {
   overflow:auto;
 }
 
+.result-inner {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.json-block {
+  flex: 1 1 0;
+}
+
+.preview-block {
+  width: 640px;
+  display:flex;
+  flex-direction:column;
+  gap:0.5rem;
+}
+
+.preview-block img {
+  max-width: 100%;
+  height: auto;
+  border-radius:6px;
+  border:1px solid #e9e9e9;
+}
+
+.preview-block iframe {
+  width:100%;
+  height:360px;
+  border-radius:6px;
+  border:1px solid #e9e9e9;
+}

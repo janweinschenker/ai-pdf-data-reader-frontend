@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, Validators, ValidatorFn, AbstractControl, FormGroup } from '@angular/forms';
 import { DocumentService } from '../services/document.service';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 
 /**
  * Validator that checks whether the control value is valid JSON.
@@ -25,15 +26,20 @@ export const jsonValidator: ValidatorFn = (control: AbstractControl) => {
   templateUrl: './document-upload.component.html',
   styleUrls: ['./document-upload.component.scss']
 })
-export class DocumentUploadComponent {
+export class DocumentUploadComponent implements OnDestroy {
   form!: FormGroup;
 
   uploading = false;
   responseText?: string;
   responsePretty?: string; // pretty-printed JSON if response contains JSON
   errorText?: string;
+  // preview URL for the selected file (object URL)
+  // keep the raw object URL so we can revoke it
+  rawFilePreviewUrl?: string;
+  // sanitized version for resource contexts (iframe src)
+  safeFilePreviewUrl?: SafeResourceUrl | null;
 
-  constructor(private fb: FormBuilder, private documentService: DocumentService) {
+  constructor(private fb: FormBuilder, private documentService: DocumentService, private sanitizer: DomSanitizer) {
     this.form = this.fb.group({
       file: this.fb.control<File | null>(null, Validators.required),
       schema: this.fb.control<string>('', [Validators.required, Validators.minLength(3), jsonValidator])
@@ -45,6 +51,16 @@ export class DocumentUploadComponent {
     const file = input.files && input.files.length ? input.files[0] : null;
     // patch with any to avoid strict typing issues
     (this.form as any).patchValue({ file });
+    // manage preview url
+    this.revokePreview();
+    if (file && file.type) {
+      // for images and PDFs we create an object URL for preview
+      if (file.type.startsWith('image/') || file.type === 'application/pdf') {
+        this.rawFilePreviewUrl = URL.createObjectURL(file);
+        // sanitize for iframe/resource contexts
+        this.safeFilePreviewUrl = this.sanitizer.bypassSecurityTrustResourceUrl(this.rawFilePreviewUrl);
+      }
+    }
   }
 
   onSchemaBlur() {
@@ -118,5 +134,21 @@ export class DocumentUploadComponent {
         this.uploading = false;
       }
     });
+  }
+
+  revokePreview() {
+    if (this.rawFilePreviewUrl) {
+      try {
+        URL.revokeObjectURL(this.rawFilePreviewUrl);
+      } catch {
+        // ignore
+      }
+      this.rawFilePreviewUrl = undefined;
+    }
+    this.safeFilePreviewUrl = undefined;
+  }
+
+  ngOnDestroy() {
+    this.revokePreview();
   }
 }

@@ -22,9 +22,19 @@
   </form>
 
   <div class="result" *ngIf="responseText">
-    <h3>Result</h3>
-    <pre *ngIf="responsePretty"><code class="json">{{ responsePretty }}</code></pre>
-    <pre *ngIf="!responsePretty"><code>{{ responseText }}</code></pre>
+    <div class="result-inner">
+      <div class="json-block">
+        <h3>Result</h3>
+        <pre *ngIf="responsePretty"><code class="json">{{ responsePretty }}</code></pre>
+        <pre *ngIf="!responsePretty"><code>{{ responseText }}</code></pre>
+      </div>
+
+      <div class="preview-block" *ngIf="rawFilePreviewUrl">
+        <h3>Sent file</h3>
+        <img *ngIf="form.get('file')?.value?.type?.startsWith('image/')" [src]="rawFilePreviewUrl" alt="Uploaded image preview" />
+        <iframe *ngIf="form.get('file')?.value?.type === 'application/pdf'" [src]="safeFilePreviewUrl"></iframe>
+      </div>
+    </div>
   </div>
 
   <div class="error" *ngIf="errorText">
